@@ -1,0 +1,265 @@
+/* --- Paleta de Colores y Configuración General --- */
+:root {
+    --color-black: #000000;
+    --color-bg-modal: #101116;
+    --color-red-primary: #e53e3e;
+    --color-red-dark: #c53030;
+    --color-red-bright: #ff4500;
+    --color-text: #e2e8f0;
+    --color-text-muted: #a0aec0;
+    --font-primary: 'Cinzel', serif;
+    --font-secondary: 'Roboto', sans-serif;
+}
+
+body {
+    font-family: var(--font-secondary);
+    background-color: var(--color-black);
+    color: var(--color-text);
+    overflow: hidden;
+}
+.font-cinzel { font-family: var(--font-primary); }
+
+/* --- FONDO ANIMADO Y EFECTOS VISUALES --- */
+#fire-ash-canvas, #parallax-container {
+    transition: transform 0.2s ease-out;
+}
+#fire-ash-canvas {
+    position: fixed;
+    top: -5%; left: -5%;
+    width: 110%; height: 110%;
+    z-index: -2;
+    background-color: #000; /* Fondo negro puro para máximo contraste */
+}
+
+/* --- ANIMACIONES DE ENTRADA --- */
+@keyframes fade-in-up {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-in-up {
+    animation: fade-in-up 1s ease-out forwards;
+    opacity: 0;
+}
+
+/* --- ANIMACIÓN NEÓN NÍTIDA PARA EL LOGO --- */
+.logo-infernal-glow {
+    animation: infernal-glow 3s ease-in-out infinite, fade-in-up 1s ease-out forwards;
+}
+@keyframes infernal-glow {
+    0%, 100% {
+        filter: drop-shadow(0 0 5px var(--color-red-dark)) drop-shadow(0 0 10px var(--color-red-dark));
+    }
+    50% {
+        filter: drop-shadow(0 0 10px var(--color-red-primary)) drop-shadow(0 0 20px var(--color-red-bright));
+    }
+}
+
+/* --- ANIMACIÓN "INFERNAL CRACKLE" PARA EL TÍTULO --- */
+.title-glow {
+    color: #fff;
+    text-shadow: 
+        0 0 5px #fff, 0 0 10px #fff, 0 0 20px var(--color-red-bright), 
+        0 0 40px var(--color-red-primary), 0 0 70px var(--color-red-dark);
+}
+.infernal-crackle-text {
+    animation: infernal-crackle 2.5s linear infinite;
+}
+@keyframes infernal-crackle {
+    0%, 100% { transform: translate(0, 0); opacity: 1; }
+    5% { transform: translate(1px, -2px); opacity: 0.9; }
+    10% { transform: translate(-2px, 1px); opacity: 1; }
+    15% { transform: translate(1px, 2px); opacity: 0.9; }
+    20% { transform: translate(0, 0); opacity: 1; }
+    80% { transform: translate(0, 0); opacity: 1; }
+    85% { transform: translate(-2px, -1px); opacity: 0.9; }
+    90% { transform: translate(1px, 2px); opacity: 1; }
+    95% { transform: translate(-1px, 1px); opacity: 0.9; }
+}
+
+/* --- ANIMACIÓN "INFERNAL ERUPTION" PARA BOTONES --- */
+.btn-inferno {
+    position: relative; display: inline-flex; align-items: center; justify-content: center;
+    padding: 0.8rem 2rem; border: 2px solid var(--color-red-dark); background-color: transparent;
+    color: white; font-weight: 700; text-transform: uppercase; letter-spacing: 2px;
+    border-radius: 0.5rem; cursor: pointer; overflow: hidden;
+    transition: all 0.4s cubic-bezier(0.2, 0.8, 0.2, 1); text-decoration: none;
+    animation: button-breathing 4s ease-in-out infinite;
+}
+.btn-inferno::before {
+    content: ''; position: absolute; top: 0; left: 0;
+    width: 100%; height: 100%;
+    background-image: url('https://www.transparenttextures.com/patterns/lava-pool.png');
+    background-size: 300px; opacity: 0.2;
+    animation: move-fire 10s linear infinite; z-index: -1;
+    transition: opacity 0.4s ease;
+}
+.btn-inferno span { position: relative; z-index: 2; }
+@keyframes button-breathing {
+    0%, 100% { box-shadow: 0 0 5px rgba(200, 48, 48, 0.2); }
+    50% { box-shadow: 0 0 15px rgba(229, 62, 62, 0.5); }
+}
+.btn-inferno:hover {
+    animation-play-state: paused;
+    transform: translateY(-5px) scale(1.1);
+    border-color: var(--color-red-primary);
+    box-shadow: 0 10px 30px rgba(255, 69, 0, 0.6); color: #fff;
+}
+.btn-inferno:hover::before { opacity: 0.6; animation-duration: 3s; }
+@keyframes move-fire {
+    0% { background-position: 0 0; }
+    100% { background-position: -300px -300px; }
+}
+
+/* --- Estilos para los Modales --- */
+.modal { opacity: 0; pointer-events: none; transition: opacity 0.3s ease-in-out; }
+.modal.active { opacity: 1; pointer-events: auto; }
+.modal-bg-overlay { background: rgba(0, 0, 0, 0.8); backdrop-filter: blur(5px); }
+.modal-content { background-color: var(--color-bg-modal); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 1rem; box-shadow: 0 10px 30px rgba(0,0,0,0.5); animation: slide-in 0.4s ease-out forwards; }
+@keyframes slide-in { from { transform: translateY(30px) scale(0.98); opacity: 0; } to { transform: translateY(0) scale(1); opacity: 1; } }
+.modal-close-btn { position: absolute; top: 10px; right: 15px; font-size: 2.5rem; color: var(--color-text-muted); font-weight: lighter; line-height: 1; background: none; border: none; cursor: pointer; transition: color 0.2s ease; z-index: 10; }
+.modal-close-btn:hover { color: white; }
+.rule-card { background-color: rgba(0, 0, 0, 0.2); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 0.5rem; padding: 1.25rem; display: flex; align-items: flex-start; gap: 1rem; transition: all 0.3s ease; }
+.rule-card:hover { transform: translateY(-5px); background-color: rgba(0, 0, 0, 0.4); border-color: var(--color-red-primary); }
+.rule-card .rule-number { font-family: var(--font-primary); font-size: 1.5rem; font-weight: 700; color: var(--color-red-primary); line-height: 1; }
+.rule-card h3 { font-weight: 700; color: var(--color-text); margin-bottom: 0.25rem; }
+.rule-card p { color: var(--color-text-muted); font-size: 0.9rem; line-height: 1.5; }
+.recruiter-card { background-color: rgba(0, 0, 0, 0.2); border-radius: 0.75rem; overflow: hidden; text-align: center; border: 1px solid rgba(255, 255, 255, 0.1); transition: all 0.3s ease; }
+.recruiter-card:hover { transform: scale(1.05); box-shadow: 0 0 20px rgba(229, 62, 62, 0.3); border-color: var(--color-red-primary); }
+.recruiter-card img { width: 100%; height: 280px; object-fit: cover; display: block; }
+.recruiter-card .recruiter-info { padding: 1.5rem; }
+.recruiter-card h3 { font-size: 1.5rem; font-weight: 700; color: white; }
+.recruiter-card p { color: var(--color-red-primary); margin-bottom: 1.25rem; }
+.recruiter-card a { display: inline-block; background-color: var(--color-red-dark); color: white; padding: 0.6rem 1.5rem; border-radius: 0.5rem; text-transform: uppercase; font-weight: 700; letter-spacing: 1px; transition: background-color 0.2s ease; }
+.recruiter-card a:hover { background-color: var(--color-red-primary); }
+
+/* --- PERSONAJES ANIMADOS (IZQUIERDA Y DERECHA) --- */
+.character-container {
+    position: fixed;
+    bottom: 0;
+    width: 380px; 
+    max-width: 30vw; 
+    z-index: 5;
+    pointer-events: none;
+    opacity: 0;
+}
+.left-character {
+    left: 1vw;
+    animation: slide-in-left 1.5s 1.2s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}
+.right-character {
+    right: 1vw;
+    animation: slide-in-right 1.5s 1.2s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}
+@keyframes slide-in-left {
+    from { transform: translateX(-100%); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+@keyframes slide-in-right {
+    from { transform: translateX(100%); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+.dancing-muñeco {
+    width: 100%;
+    height: auto;
+    transform-origin: bottom center;
+    animation: 
+        peculiar-dance 4s ease-in-out infinite,
+        character-neon-glow 2.5s ease-in-out infinite;
+}
+.right-character .dancing-muñeco { transform: scaleX(-1); }
+.right-character .dancing-muñeco {
+    animation: 
+        peculiar-dance-right 4s ease-in-out infinite,
+        character-neon-glow 2.5s ease-in-out infinite;
+}
+@keyframes peculiar-dance {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  20% { transform: translateY(-25px) rotate(-6deg); }
+  40% { transform: translateY(0) rotate(6deg); }
+  60% { transform: translateY(-15px) rotate(-4deg); }
+  80% { transform: translateY(0) rotate(4deg); }
+}
+@keyframes peculiar-dance-right {
+  0%, 100% { transform: translateY(0) rotate(0deg) scaleX(-1); }
+  20% { transform: translateY(-25px) rotate(6deg) scaleX(-1); }
+  40% { transform: translateY(0) rotate(-6deg) scaleX(-1); }
+  60% { transform: translateY(-15px) rotate(4deg) scaleX(-1); }
+  80% { transform: translateY(0) rotate(-4deg) scaleX(-1); }
+}
+@keyframes character-neon-glow {
+  0%, 100% { filter: drop-shadow(0 0 6px var(--color-red-dark)); }
+  50% { filter: drop-shadow(0 0 12px var(--color-red-primary)) drop-shadow(0 0 20px var(--color-red-bright)); }
+}
+
+/* --- ESTILOS PARA MODAL DE UNIFORMES --- */
+.outfit-card {
+    background-color: rgba(0, 0, 0, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 0.75rem;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+}
+.outfit-card:hover {
+    transform: translateY(-10px);
+    border-color: var(--color-red-primary);
+    box-shadow: 0 0 25px rgba(229, 62, 62, 0.4);
+}
+.outfit-card img {
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+.outfit-info {
+    padding: 1.5rem;
+    text-align: center;
+    background-color: rgba(0, 0, 0, 0.3);
+}
+.outfit-info h3 {
+    font-family: var(--font-primary);
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    color: white;
+}
+.robux-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(45deg, var(--color-red-dark), var(--color-red-primary));
+    color: white;
+    padding: 0.75rem 1.5rem;
+    border-radius: 0.5rem;
+    font-weight: bold;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+}
+.robux-button:hover {
+    background: linear-gradient(45deg, var(--color-red-primary), var(--color-red-bright));
+    transform: scale(1.05);
+    box-shadow: 0 0 20px rgba(255, 80, 0, 0.5);
+}
+.robux-icon {
+    font-size: 1.2rem;
+    margin-right: 8px;
+    line-height: 1;
+}
+
+/* --- AJUSTES RESPONSIVOS (PARA MÓVILES Y TABLETS) --- */
+@media (max-width: 768px) {
+    .character-container {
+        width: 150px;
+        max-width: 35vw;
+    }
+    .left-character { left: -40px; }
+    .right-character { right: -40px; }
+    header { padding: 1rem; }
+    .btn-inferno {
+        padding: 0.7rem 1.2rem;
+        font-size: 0.75rem;
+        letter-spacing: 1px;
+    }
+}
